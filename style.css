@@ -1,0 +1,955 @@
+/* =============================================
+   SERVIMANT — LANDING PAGE PREMIUM v2
+   Big Tech Level Animations & Effects
+   style.css
+   ============================================= */
+
+/* ── CSS CUSTOM PROPERTIES ────────────────── */
+:root {
+  --blue:     #0077ff;
+  --cyan:     #00d4ff;
+  --dark:     #080c14;
+  --navy:     #0d1424;
+  --glow-blue: rgba(0,119,255,0.5);
+  --glow-cyan: rgba(0,212,255,0.4);
+  --ease-out-expo: cubic-bezier(0.16,1,0.3,1);
+  --ease-out-back: cubic-bezier(0.34,1.56,0.64,1);
+  --ease-in-out:   cubic-bezier(0.65,0,0.35,1);
+}
+
+/* ══════════════════════════════════════════════
+   LOADER PREMIUM
+══════════════════════════════════════════════ */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #080c14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.7s var(--ease-in-out), visibility 0.7s;
+}
+.page-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-inner {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Logo animado en el loader */
+.loader-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: 0.04em;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: loaderLogoIn 0.8s var(--ease-out-expo) 0.2s forwards;
+}
+.loader-servi { color: #fff; }
+.loader-mant  { color: var(--cyan); }
+
+@keyframes loaderLogoIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Barra de progreso */
+.loader-bar-wrap {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 auto 16px;
+  opacity: 0;
+  animation: fadeIn 0.4s ease 0.6s forwards;
+}
+.loader-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  border-radius: 999px;
+  box-shadow: 0 0 12px var(--glow-cyan);
+  animation: loaderProgress 1.6s var(--ease-in-out) 0.7s forwards;
+}
+@keyframes loaderProgress {
+  0%   { width: 0%;   }
+  60%  { width: 75%;  }
+  100% { width: 100%; }
+}
+
+/* Tagline del loader */
+.loader-tagline {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  opacity: 0;
+  animation: fadeIn 0.5s ease 0.9s forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* Orbes de fondo en el loader */
+.loader-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: loaderOrbPulse 3s ease-in-out infinite alternate;
+}
+.loader-orb-1 {
+  width: 400px; height: 400px;
+  background: rgba(0,119,255,0.15);
+  top: -100px; right: -80px;
+}
+.loader-orb-2 {
+  width: 300px; height: 300px;
+  background: rgba(0,212,255,0.1);
+  bottom: -80px; left: -60px;
+  animation-delay: 1.5s;
+}
+@keyframes loaderOrbPulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to   { transform: scale(1.2); opacity: 1; }
+}
+
+/* ══════════════════════════════════════════════
+   HERO ANIMATION BASE STATES
+══════════════════════════════════════════════ */
+
+/* Todos los elementos hero comienzan invisibles */
+.hero-anim {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: none; /* JS controla esto */
+}
+
+/* Estado activo — JS añade la clase "is-visible" */
+.hero-anim.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+
+/* Visual derecho empieza a escala reducida */
+.hero-visual-card {
+  opacity: 0;
+  transform: scale(0.88) translateY(24px);
+  transition: none;
+}
+.hero-visual-card.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity 0.9s var(--ease-out-back),
+    transform 0.9s var(--ease-out-back);
+}
+
+/* Tarjetas flotantes */
+.float-card {
+  opacity: 0;
+  transition: none;
+}
+.float-card.is-visible {
+  opacity: 1;
+  transition: opacity 0.7s var(--ease-out-expo);
+}
+
+/* Scroll indicator */
+#scrollIndicator {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+#scrollIndicator.is-visible { opacity: 1; }
+
+/* BASE */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background-color: #080c14; color: #fff; font-family: 'Inter', sans-serif; }
+
+/* NAVBAR */
+.navbar {
+  background: rgba(8,12,20,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.navbar.scrolled {
+  background: rgba(8,12,20,0.95);
+  border-bottom-color: rgba(0,119,255,0.2);
+}
+.nav-link {
+  font-size: .875rem;
+  font-weight: 500;
+  color: #9ca3af;
+  transition: color .2s;
+  text-decoration: none;
+}
+.nav-link:hover { color: #00d4ff; }
+.logo-glow { filter: drop-shadow(0 0 12px rgba(0,212,255,0.4)); }
+.mobile-menu { background: rgba(8,12,20,0.95); }
+
+/* BUTTONS */
+.btn-primary {
+  background: linear-gradient(135deg, #0077ff, #00aaff);
+  color: #fff;
+  transition: all .3s;
+  box-shadow: 0 4px 20px rgba(0,119,255,0.4);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,119,255,0.6);
+}
+.btn-secondary {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  transition: all .3s;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(0,212,255,0.4);
+  transform: translateY(-2px);
+}
+.btn-pulse { animation: btnPulse 2.5s ease-in-out infinite; }
+@keyframes btnPulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(0,119,255,0.4); }
+  50%      { box-shadow: 0 4px 40px rgba(0,212,255,0.7); }
+}
+
+/* HERO */
+.hero-section { background: #080c14; }
+.hero-bg { background: #080c14; }
+
+/* ── FOTO REAL DE FONDO CON KEN BURNS ── */
+.hero-photo-bg {
+  background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=85&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  animation: kenBurns 20s ease-in-out infinite alternate;
+  transform-origin: center center;
+  will-change: transform;
+}
+@keyframes kenBurns {
+  0%   { transform: scale(1)    translateX(0)    translateY(0); }
+  33%  { transform: scale(1.06) translateX(-1%)  translateY(-1%); }
+  66%  { transform: scale(1.04) translateX(1%)   translateY(0.5%); }
+  100% { transform: scale(1.08) translateX(-0.5%) translateY(-1.5%); }
+}
+
+/* Overlay oscuro multi-capa — legibilidad total del texto */
+.hero-photo-overlay {
+  background:
+    linear-gradient(135deg,
+      rgba(8,12,20,0.88) 0%,
+      rgba(8,12,20,0.72) 50%,
+      rgba(5,8,16,0.82)  100%),
+    linear-gradient(0deg, rgba(8,12,20,1) 0%, transparent 35%);
+  mix-blend-mode: normal;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0,119,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,119,255,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.7;
+}
+.hero-gradient { background: linear-gradient(180deg, transparent 50%, #080c14 100%); }
+
+.glow-orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.glow-orb-1 { width: 500px; height: 500px; background: rgba(0,119,255,0.12); top: -100px; right: 5%; animation: orbFloat 8s ease-in-out infinite; }
+.glow-orb-2 { width: 300px; height: 300px; background: rgba(0,212,255,0.08); bottom: 10%; left: 5%; animation: orbFloat 10s ease-in-out infinite reverse; }
+.glow-orb-3 { width: 200px; height: 200px; background: rgba(26,95,255,0.1); top: 40%; left: 40%; animation: orbFloat 6s ease-in-out infinite 2s; }
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0); }
+  50%      { transform: translate(20px,-20px); }
+}
+
+.hero-badge {
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.2);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #0077ff, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.service-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(0,119,255,0.12);
+  border: 1px solid rgba(0,119,255,0.25);
+  color: #93c5fd;
+  font-size: .8125rem;
+  font-weight: 500;
+  transition: all .2s;
+}
+.service-chip:hover {
+  background: rgba(0,119,255,0.2);
+  border-color: rgba(0,212,255,0.4);
+}
+
+/* Hero visual rings */
+.ring-outer { animation: ringRotate 20s linear infinite; }
+.ring-inner { animation: ringRotate 15s linear infinite reverse; }
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.hero-card-main { background: rgba(13,20,36,0.8); border: 1px solid rgba(0,119,255,0.2); }
+.card-overlay   { background: linear-gradient(180deg, transparent 40%, rgba(8,12,20,0.8) 100%); }
+
+/* Glassmorphism */
+.glassmorphism-card {
+  background: rgba(13,20,36,0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: border-color .3s;
+}
+.glassmorphism-card:hover { border-color: rgba(0,212,255,0.2); }
+.glassmorphism-badge {
+  background: rgba(8,12,20,0.7);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Floating cards */
+.float-card { box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.float-card-1 { animation: float1 5s ease-in-out infinite; }
+.float-card-2 { animation: float2 6s ease-in-out infinite 1s; }
+.float-card-3 { animation: float3 4.5s ease-in-out infinite .5s; }
+@keyframes float1 { 0%,100% { transform: translateY(0); }  50% { transform: translateY(-10px); } }
+@keyframes float2 { 0%,100% { transform: translateY(0); }  50% { transform: translateY(-8px);  } }
+@keyframes float3 { 0%,100% { transform: translateY(0); }  50% { transform: translateY(-12px); } }
+
+/* SECTIONS */
+.section-tag {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(0,119,255,0.1);
+  border: 1px solid rgba(0,119,255,0.2);
+  color: #60a5fa;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  color: #fff;
+  margin-bottom: 12px;
+}
+.section-subtitle {
+  color: #9ca3af;
+  font-size: 1.0625rem;
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.section-glow { position: absolute; pointer-events: none; border-radius: 50%; filter: blur(100px); }
+.section-glow-left  { width: 400px; height: 400px; background: rgba(0,119,255,0.06); left: -100px; top: 50%; transform: translateY(-50%); }
+.section-glow-right { width: 400px; height: 400px; background: rgba(0,212,255,0.05); right: -100px; top: 50%; transform: translateY(-50%); }
+
+/* SERVICE CARDS */
+.service-card {
+  background: rgba(13,20,36,0.8);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 28px;
+  transition: all .3s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #0077ff, #00d4ff, transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.service-card:hover {
+  border-color: rgba(0,119,255,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+}
+.service-card:hover::before { opacity: 1; }
+.service-icon-wrap {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0,119,255,0.2), rgba(0,212,255,0.1));
+  border: 1px solid rgba(0,119,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: #00d4ff;
+  transition: all .3s;
+}
+.service-card:hover .service-icon-wrap { transform: scale(1.1); }
+.service-list { list-style: none; }
+.service-list li { font-size: .8125rem; color: #6b7280; padding: 4px 0 4px 18px; position: relative; }
+.service-list li::before {
+  content: '';
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 6px; height: 6px; border-radius: 50%; background: #0077ff;
+}
+
+/* BENEFIT CARDS */
+.benefit-card {
+  background: rgba(13,20,36,0.6);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 28px;
+  transition: all .3s;
+}
+.benefit-card:hover { border-color: rgba(0,212,255,0.2); transform: translateY(-3px); }
+.benefit-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: rgba(0,119,255,0.12);
+  border: 1px solid rgba(0,119,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+
+/* STATS */
+.stats-section { background: #080c14; }
+.stats-bg {
+  background: linear-gradient(135deg, rgba(0,119,255,0.08), transparent 50%, rgba(0,212,255,0.05));
+  border-top: 1px solid rgba(0,119,255,0.15);
+  border-bottom: 1px solid rgba(0,119,255,0.15);
+}
+
+/* PROCESS */
+.step-number {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0077ff, #00d4ff);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 1rem; color: #fff;
+  box-shadow: 0 0 20px rgba(0,119,255,0.4);
+  margin-bottom: 4px;
+}
+.step-icon-wrap {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: rgba(0,119,255,0.12);
+  border: 1px solid rgba(0,119,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .3s;
+}
+.process-step:hover .step-icon-wrap { background: rgba(0,119,255,0.2); }
+
+/* CTA */
+.cta-section { background: #080c14; }
+.cta-bg {
+  background: radial-gradient(ellipse at center, rgba(0,119,255,0.12), transparent 70%);
+  border-top: 1px solid rgba(0,119,255,0.1);
+  border-bottom: 1px solid rgba(0,119,255,0.1);
+}
+.cta-glow { background: radial-gradient(ellipse at center top, rgba(0,212,255,0.05), transparent 60%); }
+
+/* FORMS */
+.form-label { display: block; font-size: .8125rem; font-weight: 500; color: #9ca3af; margin-bottom: 6px; }
+.form-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: .9375rem;
+  outline: none;
+  transition: all .2s;
+  font-family: 'Inter', sans-serif;
+}
+.form-input::placeholder { color: #4b5563; }
+.form-input:focus {
+  border-color: rgba(0,119,255,0.5);
+  background: rgba(0,119,255,0.05);
+  box-shadow: 0 0 0 3px rgba(0,119,255,0.1);
+}
+.form-input option { background: #0d1424; color: #fff; }
+
+/* ZONE CHIPS */
+.zone-chip {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(0,119,255,0.1);
+  border: 1px solid rgba(0,119,255,0.2);
+  color: #60a5fa;
+  font-size: .75rem;
+  font-weight: 500;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px; left: 28px;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: all .3s;
+  text-decoration: none;
+}
+.whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.6); }
+.wa-ripple {
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  background: rgba(37,211,102,0.3);
+  animation: waRipple 2.5s ease-out infinite;
+}
+.wa-ripple-2 { animation-delay: 1.25s; }
+@keyframes waRipple {
+  0%   { transform: scale(1); opacity: .6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.wa-tooltip {
+  position: absolute; left: 70px;
+  background: rgba(13,20,36,0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: .75rem; font-weight: 600;
+  padding: 6px 12px; border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.whatsapp-float:hover .wa-tooltip { opacity: 1; }
+
+/* SCROLL REVEAL */
+.reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+.reveal-on-scroll.revealed { opacity: 1; transform: translateY(0); }
+
+/* PARTICLES */
+.particle { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: rgba(0,212,255,0.5); pointer-events: none; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) { .hero-visual { display: none !important; } }
+@media (max-width: 640px) {
+  .whatsapp-float { bottom: 20px; left: 20px; width: 52px; height: 52px; }
+  .hero-title { line-height: 1.1; }
+}
+
+/* ══════════════════════════════════════════════
+   EFECTOS VISUALES PREMIUM EXTRA
+══════════════════════════════════════════════ */
+
+/* Gradiente animado en el fondo hero */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgba(0,119,255,0.04) 90deg,
+    rgba(0,212,255,0.06) 180deg,
+    rgba(0,119,255,0.04) 270deg,
+    transparent 360deg
+  );
+  animation: bgRotate 20s linear infinite;
+  pointer-events: none;
+}
+@keyframes bgRotate { to { transform: rotate(360deg); } }
+
+/* Brillo pulsante en el texto gradient del hero */
+.hero-title .text-gradient {
+  position: relative;
+}
+.hero-title .text-gradient::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: blur(12px);
+  opacity: 0;
+  animation: textGlow 3s ease-in-out 1.5s infinite alternate;
+}
+@keyframes textGlow {
+  from { opacity: 0; }
+  to   { opacity: 0.5; }
+}
+
+/* Hover 3D tilt en tarjetas de servicio */
+.service-card { transform-style: preserve-3d; will-change: transform; }
+.benefit-card { will-change: transform; }
+
+/* Shimmer en botón primario al hover */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -75%;
+  width: 50%; height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.18),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.5s var(--ease-in-out);
+}
+.btn-primary:hover::after {
+  left: 130%;
+}
+
+/* Badge hero — borde animado */
+.hero-badge {
+  position: relative;
+}
+.hero-badge::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--blue));
+  background-size: 200%;
+  animation: borderSlide 3s linear infinite;
+  z-index: -1;
+  opacity: 0.6;
+}
+@keyframes borderSlide { to { background-position: 200% center; } }
+
+/* Orbe de glow detrás de la tarjeta central hero */
+.hero-card-main::before {
+  content: '';
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,119,255,0.15) 0%, transparent 70%);
+  z-index: -1;
+  animation: cardGlow 4s ease-in-out infinite alternate;
+}
+@keyframes cardGlow {
+  from { opacity: 0.5; transform: scale(0.95); }
+  to   { opacity: 1;   transform: scale(1.05); }
+}
+
+/* Chip de servicio — hover glow */
+.service-chip {
+  transition: all 0.25s var(--ease-out-expo);
+  position: relative;
+}
+.service-chip:hover {
+  box-shadow: 0 0 16px rgba(0,212,255,0.3);
+  transform: translateY(-2px);
+}
+
+/* Stats — número con glow al entrar */
+.stat-number { display: inline-block; }
+
+/* Proceso — step hover lift */
+.process-step { transition: transform 0.25s var(--ease-out-expo); }
+.process-step:hover { transform: translateY(-4px); }
+
+/* Canvas hero */
+#heroCanvas { opacity: 0.7; }
+
+/* Indicator de scroll animado */
+.scroll-indicator .scroll-dot-anim {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--blue), transparent);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-indicator .scroll-dot-anim::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--cyan);
+  border-radius: 999px;
+  animation: scrollDot 1.8s ease-in-out infinite;
+}
+@keyframes scrollDot {
+  0%   { top: -50%; opacity: 1; }
+  100% { top: 120%;  opacity: 0; }
+}
+
+/* Animación de entrada para tarjetas flotantes con delay */
+.float-card-1.is-visible { transition-delay: 0.05s; }
+.float-card-2.is-visible { transition-delay: 0.15s; }
+.float-card-3.is-visible { transition-delay: 0.25s; }
+
+/* Sutil efecto de profundidad en hover del visual card */
+.hero-visual-card:hover {
+  box-shadow:
+    0 32px 80px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(0,119,255,0.25),
+    0 0 60px rgba(0,119,255,0.1) inset;
+  transition:
+    box-shadow 0.4s var(--ease-out-expo),
+    opacity 0.9s var(--ease-out-back),
+    transform 0.9s var(--ease-out-back);
+}
+
+/* Rings hero con animación mejorada */
+.ring-outer {
+  animation: ringRotate 25s linear infinite;
+  border-color: rgba(0,119,255,0.15) !important;
+}
+.ring-inner {
+  animation: ringRotate 18s linear infinite reverse;
+  border-color: rgba(0,212,255,0.08) !important;
+}
+
+/* Glow-ring extra decorativo */
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,119,255,0.08) 0%, transparent 70%);
+  animation: glowPulse 4s ease-in-out infinite alternate;
+}
+@keyframes glowPulse {
+  from { transform: scale(0.9); opacity: 0.5; }
+  to   { transform: scale(1.1); opacity: 1; }
+}
+
+/* Prevent layout shift durante carga */
+body.loading { overflow: hidden; }
+body.loading .navbar,
+body.loading main,
+body.loading footer { visibility: hidden; }
+
+/* ══════════════════════════════════════════════
+   FOTO HERO — REVELIO PREMIUM AL ENTRAR
+══════════════════════════════════════════════ */
+
+/* La foto aparece con fade-in elegante después del loader */
+.hero-photo-bg {
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.16,1,0.3,1);
+}
+.hero-photo-bg.photo-revealed {
+  opacity: 1;
+}
+
+/* ── Líneas decorativas animadas (Big Tech detail) ── */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    var(--blue) 30%,
+    var(--cyan) 60%,
+    transparent 100%);
+  z-index: 5;
+  animation: lineSlide 3s ease-in-out infinite;
+  opacity: 0.6;
+}
+@keyframes lineSlide {
+  0%,100% { opacity: 0.3; transform: scaleY(0.8); }
+  50%      { opacity: 0.8; transform: scaleY(1); }
+}
+
+/* ── Scanline sutil sobre la foto (tech feel) ── */
+.hero-photo-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,212,255,0.012) 3px,
+    rgba(0,212,255,0.012) 4px
+  );
+  pointer-events: none;
+}
+
+/* ── Vignette fotográfico en bordes ── */
+.hero-photo-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(5,8,16,0.55) 100%
+  );
+}
+
+/* ── Micro-detalle: esquina superior derecha — orbe de luz cálida ── */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  top: -60px; right: 10%;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,170,255,0.12) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 1;
+  animation: topOrbPulse 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes topOrbPulse {
+  from { transform: scale(0.85) translateY(0); opacity: 0.6; }
+  to   { transform: scale(1.15) translateY(-20px); opacity: 1; }
+}
+
+/* ── Mejorar badge de entrada — neon border ── */
+.hero-badge {
+  box-shadow: 0 0 20px rgba(0,212,255,0.15), inset 0 0 20px rgba(0,212,255,0.05);
+}
+
+/* ── Título hero — sombra de texto premium ── */
+.hero-title {
+  text-shadow:
+    0 2px 40px rgba(0,0,0,0.8),
+    0 0 80px rgba(0,0,0,0.5);
+}
+
+/* ── Texto gradient más brillante sobre foto ── */
+.text-gradient {
+  background: linear-gradient(135deg, #2e9fff 0%, #00d4ff 50%, #00eeff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(0,212,255,0.4));
+}
+
+/* ── Glassmorphism cards mejoradas sobre foto ── */
+.glassmorphism-card {
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.4),
+    0 0 0 1px rgba(255,255,255,0.04) inset;
+}
+
+/* ── Chips de servicio — texto más visible sobre foto ── */
+.service-chip {
+  text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+/* ── Gradiente radial pulsante bajo el contenido del hero ── */
+@keyframes heroPulse {
+  0%,100% { opacity: 0.08; transform: scale(1); }
+  50%      { opacity: 0.14; transform: scale(1.05); }
+}
+.hero-content::before {
+  content: '';
+  position: absolute;
+  left: -80px; top: 50%;
+  transform: translateY(-50%);
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,119,255,0.2) 0%, transparent 70%);
+  filter: blur(60px);
+  z-index: -1;
+  animation: heroPulse 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Ajuste glow orbs para que funcionen bien sobre foto ── */
+.glow-orb-1 { background: rgba(0,119,255,0.18); }
+.glow-orb-2 { background: rgba(0,212,255,0.12); }
+.glow-orb-3 { background: rgba(26,95,255,0.14); }
+
+/* ── Trust badges — fila horizontal limpia ── */
+.trust-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trust-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255,255,255,0.12);
+  flex-shrink: 0;
+}
+
+/* ── Canvas de partículas ligeramente más visibles sobre foto ── */
+#heroCanvas { opacity: 0.9; }
+
+/* ══════════════════════════════════════════════
+   FOTO PERSONA — TARJETA CENTRAL HERO
+══════════════════════════════════════════════ */
+.hero-person-photo {
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1s cubic-bezier(0.16,1,0.3,1),
+    transform 6s cubic-bezier(0.16,1,0.3,1);
+  will-change: transform, opacity;
+  filter: saturate(0.9) brightness(0.95);
+}
+
+/* Se activa cuando la tarjeta es visible */
+.hero-visual-card.is-visible .hero-person-photo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Hover en la tarjeta — zoom sutil en la foto */
+.hero-card-main:hover .hero-person-photo {
+  transform: scale(1.04);
+  transition:
+    transform 0.7s cubic-bezier(0.16,1,0.3,1),
+    opacity 1s cubic-bezier(0.16,1,0.3,1);
+  filter: saturate(1.05) brightness(1.02);
+}
+
+/* Glow premium en el borde de la tarjeta */
+.hero-card-main {
+  box-shadow:
+    0 24px 60px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(0,119,255,0.2),
+    0 0 40px rgba(0,119,255,0.08) inset;
+  transition:
+    box-shadow 0.4s ease,
+    opacity 0.9s cubic-bezier(0.34,1.56,0.64,1),
+    transform 0.9s cubic-bezier(0.34,1.56,0.64,1);
+}
+.hero-card-main:hover {
+  box-shadow:
+    0 32px 80px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(0,212,255,0.35),
+    0 0 60px rgba(0,119,255,0.12) inset;
+}
