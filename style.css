@@ -174,7 +174,7 @@
 
 /* BASE */
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body { background-color: #080c14; color: #fff; font-family: 'Inter', sans-serif; }
 
 /* NAVBAR */
